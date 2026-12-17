@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | FoodieHub</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body data-service="cart" data-port="5104" data-accent="#ea580c">
+    <header class="topbar">
+        <a class="brand" href="../../dashboard.html">FoodieHub</a>
+        <a class="back-link" href="../../dashboard.html">All services</a>
+    </header>
+    <main class="service-page">
+        <section class="service-heading">
+            <div>
+                <p class="eyebrow">Backend service</p>
+                <h1>Cart</h1>
+            </div>
+            <span id="status" class="status-pill">Checking...</span>
+        </section>
+        <section class="service-grid">
+            <form id="item-form" class="panel">
+                <h2>Add item</h2>
+                <label for="item-name">Name</label>
+                <input id="item-name" name="name" required placeholder="Enter a sample cart item">
+                <button type="submit">Add</button>
+                <p id="message" role="alert"></p>
+            </form>
+            <section class="panel">
+                <h2>Available items</h2>
+                <div id="items" class="item-list">Loading...</div>
+            </section>
+        </section>
+    </main>
+    <script src="../../service.js"></script>
+</body>
+</html>

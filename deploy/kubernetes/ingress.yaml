@@ -1,0 +1,140 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: foodiehub
+  namespace: foodiehub
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: foodiehub.local
+      http:
+        paths:
+          - path: /api/health
+            pathType: Exact
+            backend:
+              service:
+                name: api
+                port:
+                  number: 5000
+          - path: /api/auth/login
+            pathType: Exact
+            backend:
+              service:
+                name: api
+                port:
+                  number: 5000
+          - path: /api/admin
+            pathType: Prefix
+            backend:
+              service:
+                name: admin
+                port:
+                  number: 5101
+          - path: /api/gateway
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway
+                port:
+                  number: 5102
+          - path: /api/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth
+                port:
+                  number: 5103
+          - path: /api/cart
+            pathType: Prefix
+            backend:
+              service:
+                name: cart
+                port:
+                  number: 5104
+          - path: /api/delivery
+            pathType: Prefix
+            backend:
+              service:
+                name: delivery
+                port:
+                  number: 5105
+          - path: /api/inventory
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory
+                port:
+                  number: 5106
+          - path: /api/menu
+            pathType: Prefix
+            backend:
+              service:
+                name: menu
+                port:
+                  number: 5107
+          - path: /api/notifications
+            pathType: Prefix
+            backend:
+              service:
+                name: notifications
+                port:
+                  number: 5108
+          - path: /api/orders
+            pathType: Prefix
+            backend:
+              service:
+                name: orders
+                port:
+                  number: 5109
+          - path: /api/payments
+            pathType: Prefix
+            backend:
+              service:
+                name: payments
+                port:
+                  number: 5110
+          - path: /api/promotions
+            pathType: Prefix
+            backend:
+              service:
+                name: promotions
+                port:
+                  number: 5111
+          - path: /api/restaurants
+            pathType: Prefix
+            backend:
+              service:
+                name: restaurants
+                port:
+                  number: 5112
+          - path: /api/reviews
+            pathType: Prefix
+            backend:
+              service:
+                name: reviews
+                port:
+                  number: 5113
+          - path: /api/search
+            pathType: Prefix
+            backend:
+              service:
+                name: search
+                port:
+                  number: 5114
+          - path: /api/users
+            pathType: Prefix
+            backend:
+              service:
+                name: users
+                port:
+                  number: 5115
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
+

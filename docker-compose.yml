@@ -1,0 +1,150 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/docker/frontend.Dockerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+      - admin
+      - gateway
+      - auth
+      - cart
+      - delivery
+      - inventory
+      - menu
+      - notifications
+      - orders
+      - payments
+      - promotions
+      - restaurants
+      - reviews
+      - search
+      - users
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/docker/api.Dockerfile
+    environment:
+      PORT: "5000"
+
+  admin:
+    build: &service-build
+      context: FoodieHub/backend/admin-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment: &service-env
+      PORT: "5101"
+
+  gateway:
+    build:
+      context: FoodieHub/backend/api-gateway
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5102"
+
+  auth:
+    build:
+      context: FoodieHub/backend/auth-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5103"
+
+  cart:
+    build:
+      context: FoodieHub/backend/cart-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5104"
+
+  delivery:
+    build:
+      context: FoodieHub/backend/delivery-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5105"
+
+  inventory:
+    build:
+      context: FoodieHub/backend/inventory-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5106"
+
+  menu:
+    build:
+      context: FoodieHub/backend/menu-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5107"
+
+  notifications:
+    build:
+      context: FoodieHub/backend/notification-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5108"
+
+  orders:
+    build:
+      context: FoodieHub/backend/order-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5109"
+
+  payments:
+    build:
+      context: FoodieHub/backend/payment-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5110"
+
+  promotions:
+    build:
+      context: FoodieHub/backend/promotion-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5111"
+
+  restaurants:
+    build:
+      context: FoodieHub/backend/restaurant-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5112"
+
+  reviews:
+    build:
+      context: FoodieHub/backend/review-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5113"
+
+  search:
+    build:
+      context: FoodieHub/backend/search-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5114"
+
+  users:
+    build:
+      context: FoodieHub/backend/user-service
+      dockerfile: ../../../deploy/docker/backend.Dockerfile
+    environment:
+      <<: *service-env
+      PORT: "5115"
